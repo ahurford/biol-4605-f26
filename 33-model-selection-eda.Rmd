@@ -3,12 +3,99 @@ title: "Model Selection I: EDA and Stepwise"
 output: html_document
 ---
 
-# Mon Nov 30 - Model Selection I: EDA and Stepwise
+# Mon Nov 30 - Logistic regression
 
-## Readings 
-- Ch19.2, 19.4
+This lecture is based on [Ch 18.1](https://davidcschneider.github.io/StatisticalScience/LNotes/Pt5/Ch18_1.pdf).
+
+A binomial distribution arises from a fixed number of trials with a probability $p$ of success for each Bernoulli trial. Our example is the number of tumors occuring in $n$ mice for a given dose of aflatoxin $B_1$.
+
+The response variable is the odds, which is $p/(1-p)$ where $p$ is the proportion of successes for the $n$ trials.
+
+## Example
+
+Laboratory tests of known carcinogens are conducted at relatively high doses to
+produce measurable rates of response in a small sample of animals. These results
+must then be extrapolated to lower doses that correspond to anticipated human
+exposure levels. To do this we need a realistic model with good estimates of
+parameters.
+
+```{r}
+tumour.data = read.csv("https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/tumour.csv")
+tumour.data
+```
+
+- Let `dose` (measured in ppb) be denoted $d$.
+- Let `number`, which is the number of rats in the experiment be denoted $n_d$.
+- Let `tumour`, which is the number of rats that developed liver tumours for a particular dose be denoted $n_t$.
+- The sample size is $n = 6$ doses for which the proportion of rats with tumours is reported.
+
+We need to calculate some additional quantities:
+
+- $p = n_t/n_d$ the proportion of rats that develop tumours for a particular dose, $d$.
+
+- $p/(1-p)$ is the odds
+
+- $n_dp(1-p)$ is the variance (for a fixed dose).
+
+```{r, message=FALSE}
+require(dplyr)
+tumour.data = tumour.data |> 
+  mutate(p = tumour/number) |> 
+  mutate(odds = p/(1-p)) |>
+  mutate(variance = number*p*(1-p))
+  tumour.data
+```
 
 
+```{r,message=FALSE}
+require(ggplot2)
+ggplot(aes(x=dose, y=odds), data=tumour.data)+geom_point()+theme_classic()
+```
 
-## Upcoming assessments
-- **Wed 02 Dec:** Quiz 11
+**Verbal model** The odds of developing tumors increase with dose.
+
+**Formal model**
+
+- Distribution: $N_t \sim \mbox(Binomial)(N_d,\pi)$
+
+- Structural model: $\eta = \beta_0 + \beta_d d$
+
+- Link: $\mbox{odds} = e^\eta$ (referred to as the logit link)
+
+### Execute the analysis
+
+```{r}
+# Fit the logistic regression model
+tumour.model <- glm(tumour/number ~ dose, data = tumour.data, weights =number, family = binomial(link = "logit"))
+
+# View model summary (coefficients are in log-odds)
+summary(tumour.model)
+
+# Optional: Convert log-odds coefficients to Odds Ratios
+exp(coef(tumour.model))
+
+anova(tumour.model)
+```
+
+These results are not the same as from Dr. Schneider's notes, but an explanation of how to interpret the Analysis of Deviance table from `glm()` is given [here](https://stat.ethz.ch/R-manual/R-devel/RHOME/library/stats/html/anova.glm.html). Note that `NULL` is the intercept only model representing that dose has no effect.
+
+```{r,warning=FALSE}
+library(ggplot2)
+
+ggplot(tumour.data, aes(x = dose, y = p)) +
+  # Overlay the logistic regression curve with a 95% confidence interval
+  geom_smooth(
+    method = "glm",
+    method.args = list(family = "binomial"),
+    se = TRUE,
+    color = "blue",
+    fill = "lightblue"
+  ) +
+  geom_point() +
+  labs(
+    title = "Probability of tumour",
+    x = "Dose (ppm)",
+    y = ""
+  ) +
+  theme_minimal()
+```
