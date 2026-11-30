@@ -126,8 +126,17 @@ summary(guppy.model)
 
 # Optional: Convert log-odds coefficients to Odds Ratios
 exp(coef(guppy.model))
+```
 
-anova(guppy.model)
+To estimate the 95% confidence intervals we need to load the `MASS` package.
+
+```{r}
+library(MASS)
+confint(guppy.model)
+```
+
+```{r}
+anova(guppy.model, test = "Chi")
 ```
 
 ```{r,warning=FALSE, message= FALSE}
@@ -158,3 +167,5 @@ ggplot(guppy.data, aes(x = duration, y = p)) +
   ) +
   theme_minimal()
 ```
+
+See here for the [R code](https://whitlockschluter.zoology.ubc.ca/r-code/rcode17) from Whitlock and Schluter.

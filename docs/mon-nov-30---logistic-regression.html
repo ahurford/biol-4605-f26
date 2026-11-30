@@ -366,7 +366,49 @@ parameters.</p>
 <span id="cb347-2"><a href="mon-nov-30---logistic-regression.html#cb347-2" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(guppy.model))</span></code></pre></div>
 <pre><code>## (Intercept)    duration 
 ##   0.1899855   1.2708822</code></pre>
-<div class="sourceCode" id="cb349"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb349-1"><a href="mon-nov-30---logistic-regression.html#cb349-1" tabindex="-1"></a><span class="fu">anova</span>(guppy.model)</span></code></pre></div>
+<p>To estimate the 95% confidence intervals we need to load the <code>MASS</code> package.</p>
+<div class="sourceCode" id="cb349"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb349-1"><a href="mon-nov-30---logistic-regression.html#cb349-1" tabindex="-1"></a><span class="fu">library</span>(MASS)</span></code></pre></div>
+<pre><code>## 
+## Attaching package: &#39;MASS&#39;</code></pre>
+<pre><code>## The following object is masked from &#39;package:patchwork&#39;:
+## 
+##     area</code></pre>
+<pre><code>## The following object is masked from &#39;package:dplyr&#39;:
+## 
+##     select</code></pre>
+<div class="sourceCode" id="cb353"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb353-1"><a href="mon-nov-30---logistic-regression.html#cb353-1" tabindex="-1"></a><span class="fu">confint</span>(guppy.model)</span></code></pre></div>
+<pre><code>## Waiting for profiling to be done...</code></pre>
+<pre><code>## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!
+## Warning in eval(family$initialize): non-integer #successes in a binomial glm!</code></pre>
+<pre><code>##                  2.5 %   97.5 %
+## (Intercept) -9.2635817 3.058921
+## duration    -0.1780916 1.101361</code></pre>
+<div class="sourceCode" id="cb357"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb357-1"><a href="mon-nov-30---logistic-regression.html#cb357-1" tabindex="-1"></a><span class="fu">anova</span>(guppy.model, <span class="at">test =</span> <span class="st">&quot;Chi&quot;</span>)</span></code></pre></div>
 <pre><code>## Analysis of Deviance Table
 ## 
 ## Model: binomial, link: logit
@@ -379,33 +421,34 @@ parameters.</p>
 ##          Df Deviance Resid. Df Resid. Dev Pr(&gt;Chi)
 ## NULL                         3    1.14302         
 ## duration  1   1.1215         2    0.02152   0.2896</code></pre>
-<div class="sourceCode" id="cb351"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb351-1"><a href="mon-nov-30---logistic-regression.html#cb351-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb351-2"><a href="mon-nov-30---logistic-regression.html#cb351-2" tabindex="-1"></a></span>
-<span id="cb351-3"><a href="mon-nov-30---logistic-regression.html#cb351-3" tabindex="-1"></a><span class="fu">ggplot</span>(guppy.data, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">y =</span> p)) <span class="sc">+</span></span>
-<span id="cb351-4"><a href="mon-nov-30---logistic-regression.html#cb351-4" tabindex="-1"></a>  <span class="co"># Overlay the logistic regression curve with a 95% confidence interval</span></span>
-<span id="cb351-5"><a href="mon-nov-30---logistic-regression.html#cb351-5" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(</span>
-<span id="cb351-6"><a href="mon-nov-30---logistic-regression.html#cb351-6" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;glm&quot;</span>,</span>
-<span id="cb351-7"><a href="mon-nov-30---logistic-regression.html#cb351-7" tabindex="-1"></a>    <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">&quot;binomial&quot;</span>),</span>
-<span id="cb351-8"><a href="mon-nov-30---logistic-regression.html#cb351-8" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb351-9"><a href="mon-nov-30---logistic-regression.html#cb351-9" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
-<span id="cb351-10"><a href="mon-nov-30---logistic-regression.html#cb351-10" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">&quot;lightblue&quot;</span></span>
-<span id="cb351-11"><a href="mon-nov-30---logistic-regression.html#cb351-11" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="co"># and a 50% confidence interval band</span></span>
-<span id="cb351-12"><a href="mon-nov-30---logistic-regression.html#cb351-12" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
-<span id="cb351-13"><a href="mon-nov-30---logistic-regression.html#cb351-13" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;glm&quot;</span>,</span>
-<span id="cb351-14"><a href="mon-nov-30---logistic-regression.html#cb351-14" tabindex="-1"></a>    <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">&quot;binomial&quot;</span>),</span>
-<span id="cb351-15"><a href="mon-nov-30---logistic-regression.html#cb351-15" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb351-16"><a href="mon-nov-30---logistic-regression.html#cb351-16" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
-<span id="cb351-17"><a href="mon-nov-30---logistic-regression.html#cb351-17" tabindex="-1"></a>    <span class="at">level =</span> <span class="fl">0.5</span>, <span class="co">#50% confidnece interval band</span></span>
-<span id="cb351-18"><a href="mon-nov-30---logistic-regression.html#cb351-18" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">&quot;blue&quot;</span></span>
-<span id="cb351-19"><a href="mon-nov-30---logistic-regression.html#cb351-19" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb351-20"><a href="mon-nov-30---logistic-regression.html#cb351-20" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb351-21"><a href="mon-nov-30---logistic-regression.html#cb351-21" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb351-22"><a href="mon-nov-30---logistic-regression.html#cb351-22" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Probability of mortality&quot;</span>,</span>
-<span id="cb351-23"><a href="mon-nov-30---logistic-regression.html#cb351-23" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Dose (ppm)&quot;</span>,</span>
-<span id="cb351-24"><a href="mon-nov-30---logistic-regression.html#cb351-24" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span></span>
-<span id="cb351-25"><a href="mon-nov-30---logistic-regression.html#cb351-25" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb351-26"><a href="mon-nov-30---logistic-regression.html#cb351-26" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
-<p><img src="book_files/figure-html/unnamed-chunk-154-1.png" alt="" width="672" /></p>
+<div class="sourceCode" id="cb359"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb359-1"><a href="mon-nov-30---logistic-regression.html#cb359-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb359-2"><a href="mon-nov-30---logistic-regression.html#cb359-2" tabindex="-1"></a></span>
+<span id="cb359-3"><a href="mon-nov-30---logistic-regression.html#cb359-3" tabindex="-1"></a><span class="fu">ggplot</span>(guppy.data, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">y =</span> p)) <span class="sc">+</span></span>
+<span id="cb359-4"><a href="mon-nov-30---logistic-regression.html#cb359-4" tabindex="-1"></a>  <span class="co"># Overlay the logistic regression curve with a 95% confidence interval</span></span>
+<span id="cb359-5"><a href="mon-nov-30---logistic-regression.html#cb359-5" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(</span>
+<span id="cb359-6"><a href="mon-nov-30---logistic-regression.html#cb359-6" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;glm&quot;</span>,</span>
+<span id="cb359-7"><a href="mon-nov-30---logistic-regression.html#cb359-7" tabindex="-1"></a>    <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">&quot;binomial&quot;</span>),</span>
+<span id="cb359-8"><a href="mon-nov-30---logistic-regression.html#cb359-8" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb359-9"><a href="mon-nov-30---logistic-regression.html#cb359-9" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb359-10"><a href="mon-nov-30---logistic-regression.html#cb359-10" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">&quot;lightblue&quot;</span></span>
+<span id="cb359-11"><a href="mon-nov-30---logistic-regression.html#cb359-11" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="co"># and a 50% confidence interval band</span></span>
+<span id="cb359-12"><a href="mon-nov-30---logistic-regression.html#cb359-12" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb359-13"><a href="mon-nov-30---logistic-regression.html#cb359-13" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;glm&quot;</span>,</span>
+<span id="cb359-14"><a href="mon-nov-30---logistic-regression.html#cb359-14" tabindex="-1"></a>    <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">&quot;binomial&quot;</span>),</span>
+<span id="cb359-15"><a href="mon-nov-30---logistic-regression.html#cb359-15" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb359-16"><a href="mon-nov-30---logistic-regression.html#cb359-16" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb359-17"><a href="mon-nov-30---logistic-regression.html#cb359-17" tabindex="-1"></a>    <span class="at">level =</span> <span class="fl">0.5</span>, <span class="co">#50% confidnece interval band</span></span>
+<span id="cb359-18"><a href="mon-nov-30---logistic-regression.html#cb359-18" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">&quot;blue&quot;</span></span>
+<span id="cb359-19"><a href="mon-nov-30---logistic-regression.html#cb359-19" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb359-20"><a href="mon-nov-30---logistic-regression.html#cb359-20" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb359-21"><a href="mon-nov-30---logistic-regression.html#cb359-21" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb359-22"><a href="mon-nov-30---logistic-regression.html#cb359-22" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Probability of mortality&quot;</span>,</span>
+<span id="cb359-23"><a href="mon-nov-30---logistic-regression.html#cb359-23" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Dose (ppm)&quot;</span>,</span>
+<span id="cb359-24"><a href="mon-nov-30---logistic-regression.html#cb359-24" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb359-25"><a href="mon-nov-30---logistic-regression.html#cb359-25" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb359-26"><a href="mon-nov-30---logistic-regression.html#cb359-26" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="book_files/figure-html/unnamed-chunk-156-1.png" alt="" width="672" /></p>
+<p>See here for the <a href="https://whitlockschluter.zoology.ubc.ca/r-code/rcode17">R code</a> from Whitlock and Schluter.</p>
 
 </div>
 </div>
