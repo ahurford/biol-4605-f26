@@ -198,8 +198,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <p>This lecture is based on <a href="https://davidcschneider.github.io/StatisticalScience/LNotes/Pt5/Ch18_1.pdf">Ch 18.1</a>.</p>
 <p>A binomial distribution arises from a fixed number of trials with a probability <span class="math inline">\(p\)</span> of success for each Bernoulli trial. Our example is the number of tumors occuring in <span class="math inline">\(n\)</span> mice for a given dose of aflatoxin <span class="math inline">\(B_1\)</span>.</p>
 <p>The response variable is the odds, which is <span class="math inline">\(p/(1-p)\)</span> where <span class="math inline">\(p\)</span> is the proportion of successes for the <span class="math inline">\(n\)</span> trials.</p>
-<div id="example-2" class="section level2 hasAnchor" number="34.1">
-<h2><span class="header-section-number">34.1</span> Example<a href="mon-nov-30---logistic-regression.html#example-2" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="aflatoxin-tumours" class="section level2 hasAnchor" number="34.1">
+<h2><span class="header-section-number">34.1</span> Aflatoxin tumours<a href="mon-nov-30---logistic-regression.html#aflatoxin-tumours" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>Laboratory tests of known carcinogens are conducted at relatively high doses to
 produce measurable rates of response in a small sample of animals. These results
 must then be extrapolated to lower doses that correspond to anticipated human
@@ -315,6 +315,96 @@ parameters.</p>
 <span id="cb12-18"><a href="mon-nov-30---logistic-regression.html#cb12-18" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
 <pre><code>## `geom_smooth()` using formula = &#39;y ~ x&#39;</code></pre>
 <p><img src="book_files/figure-html/unnamed-chunk-5-1.png" alt="" width="672" /></p>
+</div>
+</div>
+<div id="guppy-survival" class="section level2 hasAnchor" number="34.2">
+<h2><span class="header-section-number">34.2</span> Guppy survival<a href="mon-nov-30---logistic-regression.html#guppy-survival" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>This example is from Whitlock and Schluter p 572-574.</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="mon-nov-30---logistic-regression.html#cb14-1" tabindex="-1"></a>guppy.data <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/guppy-survival.csv&quot;</span>)</span>
+<span id="cb14-2"><a href="mon-nov-30---logistic-regression.html#cb14-2" tabindex="-1"></a>guppy.data</span></code></pre></div>
+<pre><code>##   duration died survived
+## 1        3   11       29
+## 2        8   24       16
+## 3       12   29       11
+## 4       18   38        2</code></pre>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="mon-nov-30---logistic-regression.html#cb16-1" tabindex="-1"></a>guppy.data <span class="ot">=</span> guppy.data <span class="sc">|&gt;</span> </span>
+<span id="cb16-2"><a href="mon-nov-30---logistic-regression.html#cb16-2" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p =</span> died<span class="sc">/</span>(died<span class="sc">+</span>survived)) <span class="sc">|&gt;</span> </span>
+<span id="cb16-3"><a href="mon-nov-30---logistic-regression.html#cb16-3" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">odds =</span> p<span class="sc">/</span>(<span class="dv">1</span><span class="sc">-</span>p)) <span class="sc">|&gt;</span></span>
+<span id="cb16-4"><a href="mon-nov-30---logistic-regression.html#cb16-4" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">variance =</span> (died<span class="sc">+</span>survived)<span class="sc">*</span>p<span class="sc">*</span>(<span class="dv">1</span><span class="sc">-</span>p))</span>
+<span id="cb16-5"><a href="mon-nov-30---logistic-regression.html#cb16-5" tabindex="-1"></a>  guppy.data</span></code></pre></div>
+<pre><code>##   duration died survived     p       odds variance
+## 1        3   11       29 0.275  0.3793103    7.975
+## 2        8   24       16 0.600  1.5000000    9.600
+## 3       12   29       11 0.725  2.6363636    7.975
+## 4       18   38        2 0.950 19.0000000    1.900</code></pre>
+<div id="execute-the-analysis-7" class="section level3 hasAnchor" number="34.2.1">
+<h3><span class="header-section-number">34.2.1</span> Execute the analysis<a href="mon-nov-30---logistic-regression.html#execute-the-analysis-7" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="mon-nov-30---logistic-regression.html#cb18-1" tabindex="-1"></a><span class="co"># Fit the logistic regression model</span></span>
+<span id="cb18-2"><a href="mon-nov-30---logistic-regression.html#cb18-2" tabindex="-1"></a>guppy.model <span class="ot">&lt;-</span> <span class="fu">glm</span>(p <span class="sc">~</span> duration, <span class="at">data =</span> guppy.data, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">&quot;logit&quot;</span>))</span></code></pre></div>
+<pre><code>## Warning in eval(family$initialize): non-integer #successes in a binomial glm!</code></pre>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="mon-nov-30---logistic-regression.html#cb20-1" tabindex="-1"></a><span class="co"># View model summary (coefficients are in log-odds)</span></span>
+<span id="cb20-2"><a href="mon-nov-30---logistic-regression.html#cb20-2" tabindex="-1"></a><span class="fu">summary</span>(guppy.model)</span></code></pre></div>
+<pre><code>## 
+## Call:
+## glm(formula = p ~ duration, family = binomial(link = &quot;logit&quot;), 
+##     data = guppy.data)
+## 
+## Coefficients:
+##             Estimate Std. Error z value Pr(&gt;|z|)
+## (Intercept)  -1.6608     2.5710  -0.646    0.518
+## duration      0.2397     0.2685   0.893    0.372
+## 
+## (Dispersion parameter for binomial family taken to be 1)
+## 
+##     Null deviance: 1.143016  on 3  degrees of freedom
+## Residual deviance: 0.021518  on 2  degrees of freedom
+## AIC: 6.4598
+## 
+## Number of Fisher Scoring iterations: 5</code></pre>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="mon-nov-30---logistic-regression.html#cb22-1" tabindex="-1"></a><span class="co"># Optional: Convert log-odds coefficients to Odds Ratios</span></span>
+<span id="cb22-2"><a href="mon-nov-30---logistic-regression.html#cb22-2" tabindex="-1"></a><span class="fu">exp</span>(<span class="fu">coef</span>(guppy.model))</span></code></pre></div>
+<pre><code>## (Intercept)    duration 
+##   0.1899855   1.2708822</code></pre>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="mon-nov-30---logistic-regression.html#cb24-1" tabindex="-1"></a><span class="fu">anova</span>(guppy.model)</span></code></pre></div>
+<pre><code>## Analysis of Deviance Table
+## 
+## Model: binomial, link: logit
+## 
+## Response: p
+## 
+## Terms added sequentially (first to last)
+## 
+## 
+##          Df Deviance Resid. Df Resid. Dev Pr(&gt;Chi)
+## NULL                         3    1.14302         
+## duration  1   1.1215         2    0.02152   0.2896</code></pre>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="mon-nov-30---logistic-regression.html#cb26-1" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb26-2"><a href="mon-nov-30---logistic-regression.html#cb26-2" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="mon-nov-30---logistic-regression.html#cb26-3" tabindex="-1"></a><span class="fu">ggplot</span>(guppy.data, <span class="fu">aes</span>(<span class="at">x =</span> duration, <span class="at">y =</span> p)) <span class="sc">+</span></span>
+<span id="cb26-4"><a href="mon-nov-30---logistic-regression.html#cb26-4" tabindex="-1"></a>  <span class="co"># Overlay the logistic regression curve with a 95% confidence interval</span></span>
+<span id="cb26-5"><a href="mon-nov-30---logistic-regression.html#cb26-5" tabindex="-1"></a>    <span class="fu">geom_smooth</span>(</span>
+<span id="cb26-6"><a href="mon-nov-30---logistic-regression.html#cb26-6" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;glm&quot;</span>,</span>
+<span id="cb26-7"><a href="mon-nov-30---logistic-regression.html#cb26-7" tabindex="-1"></a>    <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">&quot;binomial&quot;</span>),</span>
+<span id="cb26-8"><a href="mon-nov-30---logistic-regression.html#cb26-8" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-9"><a href="mon-nov-30---logistic-regression.html#cb26-9" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb26-10"><a href="mon-nov-30---logistic-regression.html#cb26-10" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">&quot;lightblue&quot;</span></span>
+<span id="cb26-11"><a href="mon-nov-30---logistic-regression.html#cb26-11" tabindex="-1"></a>  ) <span class="sc">+</span> <span class="co"># and a 50% confidence interval band</span></span>
+<span id="cb26-12"><a href="mon-nov-30---logistic-regression.html#cb26-12" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb26-13"><a href="mon-nov-30---logistic-regression.html#cb26-13" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;glm&quot;</span>,</span>
+<span id="cb26-14"><a href="mon-nov-30---logistic-regression.html#cb26-14" tabindex="-1"></a>    <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">&quot;binomial&quot;</span>),</span>
+<span id="cb26-15"><a href="mon-nov-30---logistic-regression.html#cb26-15" tabindex="-1"></a>    <span class="at">se =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb26-16"><a href="mon-nov-30---logistic-regression.html#cb26-16" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;blue&quot;</span>,</span>
+<span id="cb26-17"><a href="mon-nov-30---logistic-regression.html#cb26-17" tabindex="-1"></a>    <span class="at">level =</span> <span class="fl">0.5</span>, <span class="co">#50% confidnece interval band</span></span>
+<span id="cb26-18"><a href="mon-nov-30---logistic-regression.html#cb26-18" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">&quot;blue&quot;</span></span>
+<span id="cb26-19"><a href="mon-nov-30---logistic-regression.html#cb26-19" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb26-20"><a href="mon-nov-30---logistic-regression.html#cb26-20" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
+<span id="cb26-21"><a href="mon-nov-30---logistic-regression.html#cb26-21" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb26-22"><a href="mon-nov-30---logistic-regression.html#cb26-22" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Probability of mortality&quot;</span>,</span>
+<span id="cb26-23"><a href="mon-nov-30---logistic-regression.html#cb26-23" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Dose (ppm)&quot;</span>,</span>
+<span id="cb26-24"><a href="mon-nov-30---logistic-regression.html#cb26-24" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb26-25"><a href="mon-nov-30---logistic-regression.html#cb26-25" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb26-26"><a href="mon-nov-30---logistic-regression.html#cb26-26" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div>
+<p><img src="book_files/figure-html/unnamed-chunk-9-1.png" alt="" width="672" /></p>
 
 </div>
 </div>

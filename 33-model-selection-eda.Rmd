@@ -11,7 +11,7 @@ A binomial distribution arises from a fixed number of trials with a probability 
 
 The response variable is the odds, which is $p/(1-p)$ where $p$ is the proportion of successes for the $n$ trials.
 
-## Example
+## Aflatoxin tumours
 
 Laboratory tests of known carcinogens are conducted at relatively high doses to
 produce measurable rates of response in a small sample of animals. These results
@@ -94,6 +94,65 @@ ggplot(tumour.data, aes(x = dose, y = p)) +
   geom_point() +
   labs(
     title = "Probability of tumour",
+    x = "Dose (ppm)",
+    y = ""
+  ) +
+  theme_minimal()
+```
+
+## Guppy survival
+
+This example is from Whitlock and Schluter p 572-574.
+
+```{r}
+guppy.data = read.csv("https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/guppy-survival.csv")
+guppy.data
+```
+```{r}
+guppy.data = guppy.data |> 
+  mutate(p = died/(died+survived)) |> 
+  mutate(odds = p/(1-p)) |>
+  mutate(variance = (died+survived)*p*(1-p))
+  guppy.data
+```
+### Execute the analysis
+
+```{r}
+# Fit the logistic regression model
+guppy.model <- glm(p ~ duration, data = guppy.data, family = binomial(link = "logit"))
+
+# View model summary (coefficients are in log-odds)
+summary(guppy.model)
+
+# Optional: Convert log-odds coefficients to Odds Ratios
+exp(coef(guppy.model))
+
+anova(guppy.model)
+```
+
+```{r,warning=FALSE, message= FALSE}
+library(ggplot2)
+
+ggplot(guppy.data, aes(x = duration, y = p)) +
+  # Overlay the logistic regression curve with a 95% confidence interval
+    geom_smooth(
+    method = "glm",
+    method.args = list(family = "binomial"),
+    se = TRUE,
+    color = "blue",
+    fill = "lightblue"
+  ) + # and a 50% confidence interval band
+  geom_smooth(
+    method = "glm",
+    method.args = list(family = "binomial"),
+    se = TRUE,
+    color = "blue",
+    level = 0.5, #50% confidnece interval band
+    fill = "blue"
+  ) +
+  geom_point() +
+  labs(
+    title = "Probability of mortality",
     x = "Dose (ppm)",
     y = ""
   ) +

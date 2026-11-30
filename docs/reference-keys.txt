@@ -206,3 +206,6 @@ construct-the-model-3
 mon-nov-30---logistic-regression
 example-2
 execute-the-analysis-6
+aflatoxin-tumours
+guppy-survival
+execute-the-analysis-7
