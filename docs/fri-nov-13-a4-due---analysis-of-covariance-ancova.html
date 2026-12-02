@@ -170,7 +170,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="32" data-path="wed-nov-25---intro-to-generalized-linear-models.html"><a href="wed-nov-25---intro-to-generalized-linear-models.html"><i class="fa fa-check"></i><b>32</b> Wed Nov 25 - Intro to Generalized linear models</a></li>
 <li class="chapter" data-level="33" data-path="fri-nov-27---goodness-of-fit-tests-and-poisson-regression.html"><a href="fri-nov-27---goodness-of-fit-tests-and-poisson-regression.html"><i class="fa fa-check"></i><b>33</b> Fri Nov 27 - Goodness of fit tests and Poisson regression</a></li>
 <li class="chapter" data-level="34" data-path="mon-nov-30---logistic-regression.html"><a href="mon-nov-30---logistic-regression.html"><i class="fa fa-check"></i><b>34</b> Mon Nov 30 - Logistic regression</a></li>
-<li class="chapter" data-level="35" data-path="wed-dec-02---multimodel-inf---aic-sic.html"><a href="wed-dec-02---multimodel-inf---aic-sic.html"><i class="fa fa-check"></i><b>35</b> Wed Dec 02 - Multimodel Inf - AIC, SIC</a></li>
+<li class="chapter" data-level="35" data-path="wed-dec-02---possoin-and-logistic-ancova.html"><a href="wed-dec-02---possoin-and-logistic-ancova.html"><i class="fa fa-check"></i><b>35</b> Wed Dec 02 - Possoin and logistic ANCOVA</a></li>
 <li class="chapter" data-level="36" data-path="fri-dec-04---course-review.html"><a href="fri-dec-04---course-review.html"><i class="fa fa-check"></i><b>36</b> Fri Dec 04 - Course Review</a></li>
 <li class="chapter" data-level="37" data-path="assignment-1.html"><a href="assignment-1.html"><i class="fa fa-check"></i><b>37</b> Assignment 1 - Quantities (due Fri Sept 18)</a></li>
 <li class="chapter" data-level="38" data-path="assignment-2b.html"><a href="assignment-2b.html"><i class="fa fa-check"></i><b>38</b> Assignment 2 - Data equations (due Friday Sept 25)</a></li>
@@ -287,8 +287,8 @@ persimila</em> and <em>Drosophila pseudoobscura</em>?</p>
 <div class="sourceCode" id="cb243"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb243-1"><a href="fri-nov-13-a4-due---analysis-of-covariance-ancova.html#cb243-1" tabindex="-1"></a>g2<span class="ot">=</span>g1<span class="sc">+</span><span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">&quot;lm&quot;</span>, <span class="at">se =</span> <span class="cn">TRUE</span>, <span class="at">fullrange =</span> <span class="cn">TRUE</span>) <span class="sc">+</span></span>
 <span id="cb243-2"><a href="fri-nov-13-a4-due---analysis-of-covariance-ancova.html#cb243-2" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">&quot;ANCOVA: Effect of elevation on heterozygosity for two fly species&quot;</span>)</span>
 <span id="cb243-3"><a href="fri-nov-13-a4-due---analysis-of-covariance-ancova.html#cb243-3" tabindex="-1"></a>g2</span></code></pre></div>
-<pre><code>## `geom_smooth()` using formula
-## = &#39;y ~ x&#39;</code></pre>
+<pre><code>## `geom_smooth()` using formula =
+## &#39;y ~ x&#39;</code></pre>
 <p><img src="book_files/figure-html/unnamed-chunk-116-1.png" alt="" width="672" /></p>
 <div class="sourceCode" id="cb245"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb245-1"><a href="fri-nov-13-a4-due---analysis-of-covariance-ancova.html#cb245-1" tabindex="-1"></a><span class="fu">coef</span>(species.alt.model)</span></code></pre></div>
 <pre><code>##                  (Intercept)              species Dpseudo 
@@ -308,8 +308,8 @@ persimila</em> and <em>Drosophila pseudoobscura</em>?</p>
 <span id="cb247-11"><a href="fri-nov-13-a4-due---analysis-of-covariance-ancova.html#cb247-11" tabindex="-1"></a>species.alt.data <span class="ot">=</span> <span class="fu">data.frame</span>(species.alt.data, beta1.line, beta2.line)</span>
 <span id="cb247-12"><a href="fri-nov-13-a4-due---analysis-of-covariance-ancova.html#cb247-12" tabindex="-1"></a></span>
 <span id="cb247-13"><a href="fri-nov-13-a4-due---analysis-of-covariance-ancova.html#cb247-13" tabindex="-1"></a>g2 <span class="sc">+</span><span class="fu">geom_line</span>(<span class="at">data=</span>species.alt.data, <span class="fu">aes</span>(<span class="at">y=</span>beta1.line), <span class="at">color =</span> <span class="st">&quot;black&quot;</span>, <span class="at">linetype=</span><span class="st">&quot;dashed&quot;</span>)<span class="sc">+</span><span class="fu">geom_line</span>(<span class="at">data=</span>species.alt.data, <span class="fu">aes</span>(<span class="at">y=</span>beta2.line),<span class="at">color =</span> <span class="st">&quot;grey&quot;</span>, <span class="at">linetype=</span><span class="st">&quot;dashed&quot;</span>)<span class="sc">+</span><span class="fu">geom_line</span>(<span class="at">data=</span>species.alt.data, <span class="fu">aes</span>(<span class="at">y=</span>beta3.line),<span class="at">color =</span> <span class="st">&quot;violet&quot;</span>, <span class="at">linetype=</span><span class="st">&quot;dashed&quot;</span>)</span></code></pre></div>
-<pre><code>## `geom_smooth()` using formula
-## = &#39;y ~ x&#39;</code></pre>
+<pre><code>## `geom_smooth()` using formula =
+## &#39;y ~ x&#39;</code></pre>
 <p><img src="book_files/figure-html/unnamed-chunk-117-1.png" alt="" width="672" /></p>
 
 </div>

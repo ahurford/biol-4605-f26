@@ -170,7 +170,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="32" data-path="wed-nov-25---intro-to-generalized-linear-models.html"><a href="wed-nov-25---intro-to-generalized-linear-models.html"><i class="fa fa-check"></i><b>32</b> Wed Nov 25 - Intro to Generalized linear models</a></li>
 <li class="chapter" data-level="33" data-path="fri-nov-27---goodness-of-fit-tests-and-poisson-regression.html"><a href="fri-nov-27---goodness-of-fit-tests-and-poisson-regression.html"><i class="fa fa-check"></i><b>33</b> Fri Nov 27 - Goodness of fit tests and Poisson regression</a></li>
 <li class="chapter" data-level="34" data-path="mon-nov-30---logistic-regression.html"><a href="mon-nov-30---logistic-regression.html"><i class="fa fa-check"></i><b>34</b> Mon Nov 30 - Logistic regression</a></li>
-<li class="chapter" data-level="35" data-path="wed-dec-02---multimodel-inf---aic-sic.html"><a href="wed-dec-02---multimodel-inf---aic-sic.html"><i class="fa fa-check"></i><b>35</b> Wed Dec 02 - Multimodel Inf - AIC, SIC</a></li>
+<li class="chapter" data-level="35" data-path="wed-dec-02---possoin-and-logistic-ancova.html"><a href="wed-dec-02---possoin-and-logistic-ancova.html"><i class="fa fa-check"></i><b>35</b> Wed Dec 02 - Possoin and logistic ANCOVA</a></li>
 <li class="chapter" data-level="36" data-path="fri-dec-04---course-review.html"><a href="fri-dec-04---course-review.html"><i class="fa fa-check"></i><b>36</b> Fri Dec 04 - Course Review</a></li>
 <li class="chapter" data-level="37" data-path="assignment-1.html"><a href="assignment-1.html"><i class="fa fa-check"></i><b>37</b> Assignment 1 - Quantities (due Fri Sept 18)</a></li>
 <li class="chapter" data-level="38" data-path="assignment-2b.html"><a href="assignment-2b.html"><i class="fa fa-check"></i><b>38</b> Assignment 2 - Data equations (due Friday Sept 25)</a></li>
@@ -340,17 +340,17 @@ P(\bar{y}-1.96\sigma_{\bar{y}} \leq \mu \leq \bar{y}+1.96\sigma_{\bar{y}}) = 0.9
 <span id="cb25-7"><a href="wed-sept-23---frequentist-estimation.html#cb25-7" tabindex="-1"></a>resampled.data <span class="ot">=</span> <span class="fu">data.frame</span>(sample1, sample2, sample3, sample4, sample5)</span>
 <span id="cb25-8"><a href="wed-sept-23---frequentist-estimation.html#cb25-8" tabindex="-1"></a>resampled.data</span></code></pre></div>
 <pre><code>##    sample1 sample2 sample3 sample4 sample5
-## 1       67      74      75      70      71
-## 2       75      68      66      71      72
-## 3       68      72      71      74      67
-## 4       66      65      76      75      72
-## 5       71      71      71      76      72
-## 6       68      76      67      72      76
-## 7       67      71      68      70      67
-## 8       67      71      68      66      75
-## 9       66      74      74      75      75
-## 10      67      72      68      70      68
-## 11      67      76      66      75      65</code></pre>
+## 1       76      70      67      67      65
+## 2       76      67      68      75      65
+## 3       71      72      66      65      75
+## 4       67      74      68      71      70
+## 5       74      75      68      66      68
+## 6       72      75      74      72      75
+## 7       68      68      65      75      75
+## 8       71      70      75      75      66
+## 9       68      75      70      71      74
+## 10      75      70      68      65      66
+## 11      72      70      76      71      72</code></pre>
 </div>
 <div id="jackknife" class="section level3 hasAnchor" number="8.7.2">
 <h3><span class="header-section-number">8.7.2</span> Jackknife<a href="wed-sept-23---frequentist-estimation.html#jackknife" class="anchor-section" aria-label="Anchor link to header"></a></h3>

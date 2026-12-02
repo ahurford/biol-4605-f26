@@ -195,11 +195,9 @@ aflatoxin-tumours
 execute-the-analysis-6
 guppy-survival
 execute-the-analysis-7
-wed-dec-02---multimodel-inf---aic-sic
-readings-14
-upcoming-assessments
+wed-dec-02---possoin-and-logistic-ancova
 fri-dec-04---course-review
-upcoming-assessments-1
+upcoming-assessments
 assignment-1
 assignment-2b
 assignment-3b

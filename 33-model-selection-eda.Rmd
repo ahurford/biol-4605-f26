@@ -37,12 +37,15 @@ We need to calculate some additional quantities:
 
 - $n_dp(1-p)$ is the variance (for a fixed dose).
 
+- $se = \frac{\sigma}{\sqrt{n_d}}$ where $\sigma = \sqrt{\mbox{var}}$.
+
 ```{r, message=FALSE}
 require(dplyr)
 tumour.data = tumour.data |> 
   mutate(p = tumour/number) |> 
   mutate(odds = p/(1-p)) |>
-  mutate(variance = number*p*(1-p))
+  mutate(variance = number*p*(1-p))|>
+  mutate(standard.error = variance^.5/number^.5)
   tumour.data
 ```
 
@@ -77,11 +80,60 @@ exp(coef(tumour.model))
 anova(tumour.model)
 ```
 
+The estimated coefficients are in terms of the log-odds of a tumour. Let's understand how to plot these.
+
+```{r}
+tumour.data = tumour.data|>
+  mutate(log.odds = log(odds))
+tumour.data
+
+log.odds.int = unname(coef(tumour.model)[1])
+log.odds.slope = unname(coef(tumour.model)[2])
+log.odds.int
+log.odds.slope
+
+odds.int = exp(log.odds.int)
+odds.slope = exp(log.odds.slope)
+odds.int
+odds.slope
+
+dose.vec = seq(1,100,1)
+log.odds.fit = log.odds.int = log.odds.slope*dose.vec
+odds.fit = odds.int + odds.slope*dose.vec
+
+fit.data = data.frame(dose.vec, log.odds.fit, odds.fit)
+
+ggplot()+geom_line(aes(x=dose.vec, y=log.odds.fit), data=fit.data)+
+  geom_point(aes(x=dose, y=log.odds),data=tumour.data)+
+  xlab("Dose (ppm)")+
+  ylab("log odds of tumour")+
+  ggtitle("Best fit plotted in terms of log-odds")+
+  theme_classic()
+
+ggplot()+geom_line(aes(x=dose.vec, y=odds.fit), data=fit.data)+
+  geom_point(aes(x=dose, y=odds),data=tumour.data)+
+  xlab("Dose (ppm)")+
+  ylab("Odds of tumour")+
+  ggtitle("Best fit plotted in terms of odds")+
+  theme_classic()  
+  
+```
+
+However, neither of these plots are good visualizations due to the underfined values of the odds and log odds when none or all the mice get tumours.
+
 These results are not the same as from Dr. Schneider's notes, but an explanation of how to interpret the Analysis of Deviance table from `glm()` is given [here](https://stat.ethz.ch/R-manual/R-devel/RHOME/library/stats/html/anova.glm.html). Note that `NULL` is the intercept only model representing that dose has no effect.
+
+We can calculate the G statistic as $G = 2 \ln LR$.
+
+```{r}
+-logLik(tumour.model)
+-2*logLik(tumour.model)[1]
+```
+
+The negative is because we are considering the reciprocal expression of the likelihood ratio.
 
 ```{r,warning=FALSE}
 library(ggplot2)
-
 ggplot(tumour.data, aes(x = dose, y = p)) +
   # Overlay the logistic regression curve with a 95% confidence interval
   geom_smooth(
@@ -96,6 +148,34 @@ ggplot(tumour.data, aes(x = dose, y = p)) +
     title = "Probability of tumour",
     x = "Dose (ppm)",
     y = ""
+  ) +
+  theme_minimal()
+```
+
+As the 95$\%$ confidence interval is very wide, I will represent the standard error as occurred in Whitlock and Schluter.
+
+```{r}
+# 1. Generate a sequence of predictor values and compute predictions on the link scale
+pred_data <- data.frame(dose = seq(min(tumour.data$dose), max(tumour.data$dose), length.out = 200))
+preds <- predict(tumour.model, newdata = pred_data, type = "link", se.fit = TRUE)
+
+# 2. Transform fit and +/- 1 SE back to the probability scale using plogis()
+pred_data$prob  <- plogis(preds$fit)
+pred_data$lower <- plogis(preds$fit - preds$se.fit)
+pred_data$upper <- plogis(preds$fit + preds$se.fit)
+
+# 3. Plot with ggplot2
+ggplot() +
+  geom_ribbon(data = pred_data, aes(x = dose, ymin = lower, ymax = upper), 
+              fill = "steelblue", alpha = 0.25) +
+  geom_line(data = pred_data, aes(x = dose, y = prob), 
+            color = "steelblue", linewidth = 1) +
+  geom_point(data = tumour.data, aes(x = dose, y = p), 
+             alpha = 0.6) +
+  labs(
+    title = "Logistic Regression with ±1 Standard Error",
+    x = "dose (ppb)",
+    y = "probability of tumour"
   ) +
   theme_minimal()
 ```
@@ -130,7 +210,7 @@ exp(coef(guppy.model))
 
 To estimate the 95% confidence intervals we need to load the `MASS` package.
 
-```{r}
+```{r,warning=FALSE}
 library(MASS)
 confint(guppy.model)
 ```
@@ -139,31 +219,30 @@ confint(guppy.model)
 anova(guppy.model, test = "Chi")
 ```
 
-```{r,warning=FALSE, message= FALSE}
-library(ggplot2)
+Plot the model fit with 1 SE.
 
-ggplot(guppy.data, aes(x = duration, y = p)) +
-  # Overlay the logistic regression curve with a 95% confidence interval
-    geom_smooth(
-    method = "glm",
-    method.args = list(family = "binomial"),
-    se = TRUE,
-    color = "blue",
-    fill = "lightblue"
-  ) + # and a 50% confidence interval band
-  geom_smooth(
-    method = "glm",
-    method.args = list(family = "binomial"),
-    se = TRUE,
-    color = "blue",
-    level = 0.5, #50% confidnece interval band
-    fill = "blue"
-  ) +
-  geom_point() +
+```{r}
+# 1. Generate a sequence of predictor values and compute predictions on the link scale
+pred_data <- data.frame(duration = seq(min(guppy.data$duration), max(guppy.data$duration), length.out = 200))
+preds <- predict(guppy.model, newdata = pred_data, type = "link", se.fit = TRUE)
+
+# 2. Transform fit and +/- 1 SE back to the probability scale using plogis()
+pred_data$prob  <- plogis(preds$fit)
+pred_data$lower <- plogis(preds$fit - preds$se.fit)
+pred_data$upper <- plogis(preds$fit + preds$se.fit)
+
+# 3. Plot with ggplot2
+ggplot() +
+  geom_ribbon(data = pred_data, aes(x = duration, ymin = lower, ymax = upper), 
+              fill = "steelblue", alpha = 0.25) +
+  geom_line(data = pred_data, aes(x = duration, y = prob), 
+            color = "steelblue", linewidth = 1) +
+  geom_point(data = guppy.data, aes(x = duration, y = p), 
+             alpha = 0.6) +
   labs(
-    title = "Probability of mortality",
-    x = "Dose (ppm)",
-    y = ""
+    title = "Logistic Regression with ±1 Standard Error",
+    x = "duration (minutes)",
+    y = "probability of mortality"
   ) +
   theme_minimal()
 ```
