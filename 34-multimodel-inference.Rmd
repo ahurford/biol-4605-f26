@@ -3,4 +3,78 @@ title: "Multimodel Inf - AIC, SIC"
 output: html_document
 ---
 
-# Wed Dec 02 - Possoin and logistic ANCOVA
+# Wed Dec 02 - Poisson ANCOVA and logistic ANCOVA
+
+## Poisson ANCOVA
+
+These notes are based on [Ch 17.5](https://davidcschneider.github.io/StatisticalScience/LNotes/Pt5/Ch17_5.pdf) of Dr. Schneider's notes
+
+```{r}
+kicks.corps = read.csv("https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/horse-kicks-corps.csv")
+kicks.corps
+```
+
+These data are in the wide table format and the need to be converted to the log table format for cleaner syntax in `glm()` and `gpplot()`.
+
+
+```{r,message=FALSE}
+require(dplyr)
+require(tidyr)
+kicks.long <- kicks.corps %>%
+  pivot_longer(
+    cols = c(guard, first, second, third), # Columns to pivot (or use -id to exclude id)
+    names_to = "corps",      # New column for the old column names
+    values_to = "kicks"      # New column for the cell values
+  )
+kicks.long
+
+summary.stats = kicks.long|>
+  group_by(corps)%>%summarise(total = sum(kicks))
+summary.stats
+```
+
+```{r}
+require(ggplot2)
+g1=ggplot(kicks.long, aes(x = year, y = kicks, color = corps, fill = corps)) +
+  geom_point(size = 3)+xlab("year")+theme_classic()
+g1
+```
+
+### Execute the analysis
+
+```{r}
+kicks.long$year = as.numeric(kicks.long$year)
+poisson.ancova <- glm(kicks ~ year + corps + year*corps,
+family = poisson(link = log), data = kicks.long)
+
+summary(poisson.ancova)
+anova(poisson.ancova, test = "LRT")
+```
+
+```{r}
+-2*as.numeric(logLik(poisson.ancova))
+```
+
+Plot the fit
+```{r}
+g2 <- g1 +
+  geom_smooth(
+    aes(color = corps, fill = corps), # Splits the GLM fit by corps
+    method = "glm",
+    method.args = list(family = "poisson"),
+    alpha = 0.15 # transparent ribbons
+  ) +
+  theme_minimal() +
+  ggtitle("Poisson ANCOVA: Effect of year on kicks for four army corps")
+
+g2
+```
+
+
+## Logistic ANCOVA
+see [Ch 18.7](https://davidcschneider.github.io/StatisticalScience/LNotes/Pt5/Ch18_7.pdf)
+
+```{r}
+fly.village.data = read.csv("https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/alt-gene.csv")
+fly.village.data
+```

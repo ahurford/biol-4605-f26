@@ -195,7 +195,10 @@ aflatoxin-tumours
 execute-the-analysis-6
 guppy-survival
 execute-the-analysis-7
-wed-dec-02---possoin-and-logistic-ancova
+wed-dec-02---poisson-ancova-and-logistic-ancova
+poisson-ancova
+execute-the-analysis-8
+logistic-ancova
 fri-dec-04---course-review
 upcoming-assessments
 assignment-1
