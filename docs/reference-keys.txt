@@ -70,7 +70,7 @@ mon-oct-05---linear-model-fitting-and-how-well-does-a-linear-model-fit
 assembing-our-linear-model
 estimation-and-fit-for-linear-models
 ordinary-least-squares
-maximum-likelihood
+ml
 information-criterion
 readings-5
 wed-oct-07---exploratory-data-analysis
@@ -129,7 +129,7 @@ tick-widths-on-rabbit-hosts-one-explanatory-varaible-rabbit-which-is-a-random-ef
 execute-the-analysis-2
 last-10-mins-correct-any-errors-on-quiz-3
 readings-11
-wed-oct-28---parameter-estimation-using-maximum-likelihood-estimation
+parameter-est
 assignment-4
 write-the-model
 writing-the-likelihood-function
@@ -199,8 +199,8 @@ wed-dec-02---poisson-ancova-and-logistic-ancova
 poisson-ancova
 execute-the-analysis-8
 logistic-ancova
-fri-dec-04---course-review
-upcoming-assessments
+fri-dec-04---deviance
+the-likelihood
 assignment-1
 assignment-2b
 assignment-3b

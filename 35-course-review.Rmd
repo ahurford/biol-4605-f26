@@ -3,8 +3,157 @@ title: ""
 output: html_document
 ---
 
-# Fri Dec 04 - Course Review 
+# Fri Dec 04 - Deviance
 
+**The last day of class is Monday Dec 7. This will be review for the final exam**
 
-## Upcoming assessments
-- **Dec 10–18:**  Final Exam (Official Date TBD by Registrar)
+In recent lectures, I have not explained measures of model fit for generalized linear models very well. In today's lecture we will revisit the measures of fit and how we can obtain them.
+
+We first considered partitioning the deviance for a general linear model (see **4. Partition df and Deviance according to model** in [Ch 16.1](https://davidcschneider.github.io/StatisticalScience/LNotes/Pt5/Ch16_1.pdf) in Dr. Schneider's notes) for the purposes of comparison with the sum of squares.
+
+In `R`, `deviance(fitted.model)` and `fitted.model$deviance` return the residual deviance, which equals
+
+\[
+-2(\log\mbox{L(model}_i)- \log\mbox{L(model}_S))
+\]
+
+where $\mbox{model}_S$ is a saturated model that has a parameter for every data point and perfectly fits the data. This is the approach that `R` uses because dropping additive constants that cancel out when comparing nested models.
+
+Dr. Schneider's approach instead calculates the deviance as $G =  2\log\mbox{L(model)}$ (i.e., just the deviance of the particular model, but not relative to the saturated model). To create Dr. Schneider's table we need to do each of the models separately and extract the log likelihood for the fitted models.
+
+```{r,message=FALSE}
+# load the data
+fly.data = read.csv("https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/heteroz-alt-species.csv")
+
+# each of the models
+fly.model.1 = glm(heterozygosity ~ 1, family = gaussian(link = identity), data=fly.data)
+fly.model.2 = glm(heterozygosity ~ species, family = gaussian(link = identity), data=fly.data)
+fly.model.3 = glm(heterozygosity ~ species+elevation_km, family = gaussian(link = identity), data=fly.data)
+fly.model.4 = glm(heterozygosity ~ species + elevation_km + species*elevation_km , family = gaussian(link = identity), data=fly.data)
+
+# create the table that partitions the deviance
+options(scipen = 999) # supresses scientific notation which is hard to read
+
+# Calculate each of the columns in the table
+model.deviance = c(2*logLik(fly.model.1), 2*logLik(fly.model.2), 2*logLik(fly.model.3), 2*logLik(fly.model.4))
+change.deviance = c(NA, model.deviance[2]-model.deviance[1], model.deviance[3]-model.deviance[2], model.deviance[4]-model.deviance[3])
+delta.df = c(NA,1,1,1) # The change in df relative to the intercept only model
+p.chisq = c(NA,pchisq(model.deviance[2], delta.df[2], lower.tail = FALSE),pchisq(change.deviance[3],delta.df[3], lower.tail=FALSE),pchisq(change.deviance[4],delta.df[4],lower.tail = FALSE))
+
+# Assemble and print the table
+partition.deviance = data.frame(model = c("intercept", "species", "species + elevation", "full"),model.deviance,delta.df,change.deviance, p.chisq)
+partition.deviance
+```
+
+Next, consider the **7. ANODEV table** from the [Ch 16.1 notes](https://davidcschneider.github.io/StatisticalScience/LNotes/Pt5/Ch16_1.pdf). This output is quite straightforward to produce in `R`.
+
+```{r}
+anova(fly.model.4)
+```
+
+The ANOVA table arises from running a general linear model:
+
+```{r}
+fly.model.glm = lm(heterozygosity ~ species + elevation_km + species*elevation_km, data=fly.data)
+anova(fly.model.glm)
+```
+
+The last part of Dr. Schneider's Chapter 16.1 consider the Type III analysis, where the SS (or deviance), are calculated by entering each model term last. In R this is completed by loading the `car` package.
+
+```{r,message=FALSE}
+library(car)
+Anova(fly.model.glm, type = 3)
+```
+
+This gives the same results as Dr. Schneider's output for the residual and the interaction term. Dr. Schneider's output involves no interaction term.
+
+I am not clear on what is being presented in the type III ANOVADEV table in Dr. Schneider's notes. The idea of the type III analysis is that each term is included in the model last. In the way that we reproduced Dr. Schneider's deviance calculations we had to explicitly write out each of the models. For the example of the interaction term being included last, we can calculate the likelihood ratio as `fly.model.4` divided by a model that includes all the terms except for the interaction. Equivalently, we can subtract the log-likehoods.
+
+We have already implemented the full model as `fly.model.4` so to complete this calculation, we just need to calculate the log-likelihood for a model with all the terms except the interaction. This could be done as a general linear model using `lm()` or a generalized linear model using `glm()`, but for the purposes of having a general method we will use `glm()`.
+
+```{r}
+fly.model.5 = glm(heterozygosity ~ species + elevation_km, family = gaussian(link = identity), data=fly.data)
+logLik(fly.model.5)
+```
+
+We can calculate the deviance for adding the interaction term as:
+
+```{r}
+-2*(as.numeric(logLik(fly.model.5)) - as.numeric(logLik(fly.model.4)))
+```
+
+where is $\Delta G$ for the interaction term in Dr. Schneider's ANOVADEV table. We could calculate the other $\Delta G$ from Dr. Schneider's table using a similar approach, but we will not do this as it is more usual to calculate the deviance relative to the saturated model, which is what is outputted by `R`.
+
+My assertion that it is more usual to report deviances relative to the saturated model is based on Quinn and Keough (see _4.5.2 ML Measures of Fit: Log-Likelihood and Deviance_, p55), [Wikipedia](https://en.wikipedia.org/wiki/Deviance_(statistics)) and my experience during the peer-review process for this [manuscript](https://royalsocietypublishing.org/rsos/article/12/11/241902/356275/Importation-models-for-travel-related-SARS-CoV-2).
+
+As such, I am not going to change the ANOVADEV tables reported in the previous lectures on Poisson regression, Logistic regression, and Poisson and Logistic ANCOVA because R is reporting the deviance in the way that is consistent with current academic practice, whereas Dr. Schneider's calculations are a less common alternative.
+
+## The likelihood
+The deviance, which is used to assess model fit for generalized linear models is based on likelihood. At this point it might be helpful to remember what the likelihood is. We discussed the likelihood in [this lecture](#ml) and this [one](##parameter-est). For normal error distributions maximizing the likelihood is equivalent to minimizing the sums of squares, but likelihood applies more generally to non-normal error distributions.
+
+How do we calculate the log-likelihood for the saturated model?
+
+One approach would be to use the equation $G = -2(\log\mbox{L(model}_i) - \log\mbox{L(model}_S))$, where $G$ is the deviance relative to the saturated model as reported by `R`. Rearranging this expression:
+
+\[
+\log\mbox{L(model}_S) = \dfrac{G}{2} + \log\mbox{L(model}_i))
+\]
+
+This approach does not work well for the normal distribution because the dispersion parameter needs to be fitted. The fitted variance can be recovered as:
+
+```{r}
+summary(fly.model.4)$dispersion
+summary(fly.model.3)$disperison
+```
+
+Consider the approach with data that can be modelled with a Poisson distribution:
+
+```{r,message=FALSE}
+kick.corps = read.csv("https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/horse-kicks-corps.csv")
+require(dplyr)
+require(tidyr)
+kicks.long <- kick.corps %>%
+  pivot_longer(
+    cols = c(guard, first, second, third), # Columns to pivot (or use -id to exclude id)
+    names_to = "corps",      # New column for the old column names
+    values_to = "kicks"      # New column for the cell values
+  )
+
+kick.model.1 = glm(kicks ~ 1, family = poisson(link = log), data=kicks.long)
+kick.model.2 = glm(kicks ~ year, family = poisson(link = log), data=kicks.long)
+kick.model.3 = glm(kicks ~ corps, family = poisson(link = log), data=kicks.long)
+kick.model.4 = glm(kicks ~ year+corps, family = poisson(link = log), data=kicks.long)
+kick.model.5 = glm(kicks ~ year+corps+year*corps, family = poisson(link = log), data=kicks.long)
+
+# Store models in a list
+models <- list(
+  m1 = kick.model.1,
+  m2 = kick.model.2,
+  m3 = kick.model.3,
+  m4 = kick.model.4,
+  m5 = kick.model.5
+)
+
+# Calculate saturated log-likelihood for each model
+sapply(models, function(m) {
+  as.numeric(logLik(m)) + deviance(m)/2
+})
+```
+
+An alternative approach to calculating the log-likelihood for the saturated modelis the code below, which is the direct calculation using the formula for the log-likelihood for this model which assumes the Poisson error structure.
+
+```{r}
+y = kicks.long$kicks
+sum(dpois(y, lambda = y, log = TRUE))
+```
+
+Note that both approaches give the same result. A small value of the negative log-likelihood indicates a good fit. For comparison to the saturated model, all of the other models have larger negative log-likelihoods:
+
+```{r}
+# Calculate the negative log-likelihood for each model
+sapply(models, function(m) {
+  -as.numeric(logLik(m))
+})
+```
+
+since the negative log-likelihood for the saturated model model is `41.78`.

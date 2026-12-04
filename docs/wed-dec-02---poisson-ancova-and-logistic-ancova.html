@@ -30,7 +30,7 @@
   
   
 <link rel="prev" href="mon-nov-30---logistic-regression.html"/>
-<link rel="next" href="fri-dec-04---course-review.html"/>
+<link rel="next" href="fri-dec-04---deviance.html"/>
 <script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
 <link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
@@ -156,7 +156,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="18" data-path="wed-oct-21---one-way-anova-fixed-effects.html"><a href="wed-oct-21---one-way-anova-fixed-effects.html"><i class="fa fa-check"></i><b>18</b> Wed Oct 21 - One way ANOVA (fixed effects)</a></li>
 <li class="chapter" data-level="19" data-path="fri-oct-23-quiz-3-a3-due-randomization-when-assumptions-are-not-met..html"><a href="fri-oct-23-quiz-3-a3-due-randomization-when-assumptions-are-not-met..html"><i class="fa fa-check"></i><b>19</b> <strong>Fri Oct 23 (Quiz 3, A3 due)</strong> Randomization when assumptions are not met.</a></li>
 <li class="chapter" data-level="20" data-path="random.html"><a href="random.html"><i class="fa fa-check"></i><b>20</b> Mon Oct 26 - One-way ANOVA with random effects</a></li>
-<li class="chapter" data-level="21" data-path="wed-oct-28---parameter-estimation-using-maximum-likelihood-estimation.html"><a href="wed-oct-28---parameter-estimation-using-maximum-likelihood-estimation.html"><i class="fa fa-check"></i><b>21</b> Wed Oct 28 - Parameter estimation using maximum likelihood estimation</a></li>
+<li class="chapter" data-level="21" data-path="parameter-est.html"><a href="parameter-est.html"><i class="fa fa-check"></i><b>21</b> Wed Oct 28 - Parameter estimation using maximum likelihood estimation</a></li>
 <li class="chapter" data-level="22" data-path="fri-oct-30---multiple-regression-two-explanatory-varibles.html"><a href="fri-oct-30---multiple-regression-two-explanatory-varibles.html"><i class="fa fa-check"></i><b>22</b> Fri Oct 30 - Multiple regression (two explanatory varibles)</a></li>
 <li class="chapter" data-level="23" data-path="mon-nov-02---two-categorical-explanatory-variables.html"><a href="mon-nov-02---two-categorical-explanatory-variables.html"><i class="fa fa-check"></i><b>23</b> Mon Nov 02 - Two categorical explanatory variables</a></li>
 <li class="chapter" data-level="24" data-path="wed-nov-04---two-categorical-variables-fixed-and-random-effects.html"><a href="wed-nov-04---two-categorical-variables-fixed-and-random-effects.html"><i class="fa fa-check"></i><b>24</b> Wed Nov 04 - Two categorical variables: fixed and random effects</a></li>
@@ -171,7 +171,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <li class="chapter" data-level="33" data-path="fri-nov-27---goodness-of-fit-tests-and-poisson-regression.html"><a href="fri-nov-27---goodness-of-fit-tests-and-poisson-regression.html"><i class="fa fa-check"></i><b>33</b> Fri Nov 27 - Goodness of fit tests and Poisson regression</a></li>
 <li class="chapter" data-level="34" data-path="mon-nov-30---logistic-regression.html"><a href="mon-nov-30---logistic-regression.html"><i class="fa fa-check"></i><b>34</b> Mon Nov 30 - Logistic regression</a></li>
 <li class="chapter" data-level="35" data-path="wed-dec-02---poisson-ancova-and-logistic-ancova.html"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html"><i class="fa fa-check"></i><b>35</b> Wed Dec 02 - Poisson ANCOVA and logistic ANCOVA</a></li>
-<li class="chapter" data-level="36" data-path="fri-dec-04---course-review.html"><a href="fri-dec-04---course-review.html"><i class="fa fa-check"></i><b>36</b> Fri Dec 04 - Course Review</a></li>
+<li class="chapter" data-level="36" data-path="fri-dec-04---deviance.html"><a href="fri-dec-04---deviance.html"><i class="fa fa-check"></i><b>36</b> Fri Dec 04 - Deviance</a></li>
 <li class="chapter" data-level="37" data-path="assignment-1.html"><a href="assignment-1.html"><i class="fa fa-check"></i><b>37</b> Assignment 1 - Quantities (due Fri Sept 18)</a></li>
 <li class="chapter" data-level="38" data-path="assignment-2b.html"><a href="assignment-2b.html"><i class="fa fa-check"></i><b>38</b> Assignment 2 - Data equations (due Friday Sept 25)</a></li>
 <li class="chapter" data-level="39" data-path="assignment-3b.html"><a href="assignment-3b.html"><i class="fa fa-check"></i><b>39</b> Assignment 3 - Hypothesis testing (due Fri Oct 23)</a></li>
@@ -198,8 +198,8 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 <div id="poisson-ancova" class="section level2 hasAnchor" number="35.1">
 <h2><span class="header-section-number">35.1</span> Poisson ANCOVA<a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#poisson-ancova" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>These notes are based on <a href="https://davidcschneider.github.io/StatisticalScience/LNotes/Pt5/Ch17_5.pdf">Ch 17.5</a> of Dr. Schneider’s notes</p>
-<div class="sourceCode" id="cb379"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb379-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb379-1" tabindex="-1"></a>kicks.corps <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/horse-kicks-corps.csv&quot;</span>)</span>
-<span id="cb379-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb379-2" tabindex="-1"></a>kicks.corps</span></code></pre></div>
+<div class="sourceCode" id="cb376"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb376-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb376-1" tabindex="-1"></a>kicks.corps <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/horse-kicks-corps.csv&quot;</span>)</span>
+<span id="cb376-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb376-2" tabindex="-1"></a>kicks.corps</span></code></pre></div>
 <pre><code>##    year guard first second third
 ## 1  1875     0     0      0     0
 ## 2  1876     2     0      0     0
@@ -222,15 +222,15 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 19 1893     0     1      0     0
 ## 20 1894     1     0      0     0</code></pre>
 <p>These data are in the wide table format and the need to be converted to the log table format for cleaner syntax in <code>glm()</code> and <code>gpplot()</code>.</p>
-<div class="sourceCode" id="cb381"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb381-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-1" tabindex="-1"></a><span class="fu">require</span>(dplyr)</span>
-<span id="cb381-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-2" tabindex="-1"></a><span class="fu">require</span>(tidyr)</span>
-<span id="cb381-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-3" tabindex="-1"></a>kicks.long <span class="ot">&lt;-</span> kicks.corps <span class="sc">%&gt;%</span></span>
-<span id="cb381-4"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-4" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
-<span id="cb381-5"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-5" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(guard, first, second, third), <span class="co"># Columns to pivot (or use -id to exclude id)</span></span>
-<span id="cb381-6"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-6" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">&quot;corps&quot;</span>,      <span class="co"># New column for the old column names</span></span>
-<span id="cb381-7"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-7" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">&quot;kicks&quot;</span>      <span class="co"># New column for the cell values</span></span>
-<span id="cb381-8"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-8" tabindex="-1"></a>  )</span>
-<span id="cb381-9"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb381-9" tabindex="-1"></a>kicks.long</span></code></pre></div>
+<div class="sourceCode" id="cb378"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb378-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-1" tabindex="-1"></a><span class="fu">require</span>(dplyr)</span>
+<span id="cb378-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-2" tabindex="-1"></a><span class="fu">require</span>(tidyr)</span>
+<span id="cb378-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-3" tabindex="-1"></a>kicks.long <span class="ot">&lt;-</span> kicks.corps <span class="sc">%&gt;%</span></span>
+<span id="cb378-4"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-4" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb378-5"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-5" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">c</span>(guard, first, second, third), <span class="co"># Columns to pivot (or use -id to exclude id)</span></span>
+<span id="cb378-6"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-6" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">&quot;corps&quot;</span>,      <span class="co"># New column for the old column names</span></span>
+<span id="cb378-7"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-7" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">&quot;kicks&quot;</span>      <span class="co"># New column for the cell values</span></span>
+<span id="cb378-8"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-8" tabindex="-1"></a>  )</span>
+<span id="cb378-9"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb378-9" tabindex="-1"></a>kicks.long</span></code></pre></div>
 <pre><code>## # A tibble: 80 × 3
 ##     year corps  kicks
 ##    &lt;int&gt; &lt;chr&gt;  &lt;int&gt;
@@ -245,9 +245,9 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ##  9  1877 guard      2
 ## 10  1877 first      0
 ## # ℹ 70 more rows</code></pre>
-<div class="sourceCode" id="cb383"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb383-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb383-1" tabindex="-1"></a>summary.stats <span class="ot">=</span> kicks.long<span class="sc">|&gt;</span></span>
-<span id="cb383-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb383-2" tabindex="-1"></a>  <span class="fu">group_by</span>(corps)<span class="sc">%&gt;%</span><span class="fu">summarise</span>(<span class="at">total =</span> <span class="fu">sum</span>(kicks))</span>
-<span id="cb383-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb383-3" tabindex="-1"></a>summary.stats</span></code></pre></div>
+<div class="sourceCode" id="cb380"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb380-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb380-1" tabindex="-1"></a>summary.stats <span class="ot">=</span> kicks.long<span class="sc">|&gt;</span></span>
+<span id="cb380-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb380-2" tabindex="-1"></a>  <span class="fu">group_by</span>(corps)<span class="sc">%&gt;%</span><span class="fu">summarise</span>(<span class="at">total =</span> <span class="fu">sum</span>(kicks))</span>
+<span id="cb380-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb380-3" tabindex="-1"></a>summary.stats</span></code></pre></div>
 <pre><code>## # A tibble: 4 × 2
 ##   corps  total
 ##   &lt;chr&gt;  &lt;int&gt;
@@ -255,18 +255,18 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## 2 guard     16
 ## 3 second    12
 ## 4 third     12</code></pre>
-<div class="sourceCode" id="cb385"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb385-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb385-1" tabindex="-1"></a><span class="fu">require</span>(ggplot2)</span>
-<span id="cb385-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb385-2" tabindex="-1"></a>g1<span class="ot">=</span><span class="fu">ggplot</span>(kicks.long, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> kicks, <span class="at">color =</span> corps, <span class="at">fill =</span> corps)) <span class="sc">+</span></span>
-<span id="cb385-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb385-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>)<span class="sc">+</span><span class="fu">xlab</span>(<span class="st">&quot;year&quot;</span>)<span class="sc">+</span><span class="fu">theme_classic</span>()</span>
-<span id="cb385-4"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb385-4" tabindex="-1"></a>g1</span></code></pre></div>
+<div class="sourceCode" id="cb382"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb382-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb382-1" tabindex="-1"></a><span class="fu">require</span>(ggplot2)</span>
+<span id="cb382-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb382-2" tabindex="-1"></a>g1<span class="ot">=</span><span class="fu">ggplot</span>(kicks.long, <span class="fu">aes</span>(<span class="at">x =</span> year, <span class="at">y =</span> kicks, <span class="at">color =</span> corps, <span class="at">fill =</span> corps)) <span class="sc">+</span></span>
+<span id="cb382-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb382-3" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>)<span class="sc">+</span><span class="fu">xlab</span>(<span class="st">&quot;year&quot;</span>)<span class="sc">+</span><span class="fu">theme_classic</span>()</span>
+<span id="cb382-4"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb382-4" tabindex="-1"></a>g1</span></code></pre></div>
 <p><img src="book_files/figure-html/unnamed-chunk-162-1.png" alt="" width="672" /></p>
 <div id="execute-the-analysis-8" class="section level3 hasAnchor" number="35.1.1">
 <h3><span class="header-section-number">35.1.1</span> Execute the analysis<a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#execute-the-analysis-8" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<div class="sourceCode" id="cb386"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb386-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb386-1" tabindex="-1"></a>kicks.long<span class="sc">$</span>year <span class="ot">=</span> <span class="fu">as.numeric</span>(kicks.long<span class="sc">$</span>year)</span>
-<span id="cb386-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb386-2" tabindex="-1"></a>poisson.ancova <span class="ot">&lt;-</span> <span class="fu">glm</span>(kicks <span class="sc">~</span> year <span class="sc">+</span> corps <span class="sc">+</span> year<span class="sc">*</span>corps,</span>
-<span id="cb386-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb386-3" tabindex="-1"></a><span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> log), <span class="at">data =</span> kicks.long)</span>
-<span id="cb386-4"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb386-4" tabindex="-1"></a></span>
-<span id="cb386-5"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb386-5" tabindex="-1"></a><span class="fu">summary</span>(poisson.ancova)</span></code></pre></div>
+<div class="sourceCode" id="cb383"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb383-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb383-1" tabindex="-1"></a>kicks.long<span class="sc">$</span>year <span class="ot">=</span> <span class="fu">as.numeric</span>(kicks.long<span class="sc">$</span>year)</span>
+<span id="cb383-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb383-2" tabindex="-1"></a>poisson.ancova <span class="ot">&lt;-</span> <span class="fu">glm</span>(kicks <span class="sc">~</span> year <span class="sc">+</span> corps <span class="sc">+</span> year<span class="sc">*</span>corps,</span>
+<span id="cb383-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb383-3" tabindex="-1"></a><span class="at">family =</span> <span class="fu">poisson</span>(<span class="at">link =</span> log), <span class="at">data =</span> kicks.long)</span>
+<span id="cb383-4"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb383-4" tabindex="-1"></a></span>
+<span id="cb383-5"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb383-5" tabindex="-1"></a><span class="fu">summary</span>(poisson.ancova)</span></code></pre></div>
 <pre><code>## 
 ## Call:
 ## glm(formula = kicks ~ year + corps + year * corps, family = poisson(link = log), 
@@ -290,7 +290,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## AIC: 195.66
 ## 
 ## Number of Fisher Scoring iterations: 6</code></pre>
-<div class="sourceCode" id="cb388"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb388-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb388-1" tabindex="-1"></a><span class="fu">anova</span>(poisson.ancova, <span class="at">test =</span> <span class="st">&quot;LRT&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb385"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb385-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb385-1" tabindex="-1"></a><span class="fu">anova</span>(poisson.ancova, <span class="at">test =</span> <span class="st">&quot;LRT&quot;</span>)</span></code></pre></div>
 <pre><code>## Analysis of Deviance Table
 ## 
 ## Model: poisson, link: log
@@ -305,30 +305,30 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
 ## year        1  0.03437        78     98.504   0.8529
 ## corps       3  1.14678        75     97.358   0.7658
 ## year:corps  3  1.26860        72     96.089   0.7366</code></pre>
-<div class="sourceCode" id="cb390"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb390-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb390-1" tabindex="-1"></a><span class="sc">-</span><span class="dv">2</span><span class="sc">*</span><span class="fu">as.numeric</span>(<span class="fu">logLik</span>(poisson.ancova))</span></code></pre></div>
+<div class="sourceCode" id="cb387"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb387-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb387-1" tabindex="-1"></a><span class="sc">-</span><span class="dv">2</span><span class="sc">*</span><span class="fu">as.numeric</span>(<span class="fu">logLik</span>(poisson.ancova))</span></code></pre></div>
 <pre><code>## [1] 179.6565</code></pre>
 <p>Plot the fit</p>
-<div class="sourceCode" id="cb392"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb392-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-1" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> g1 <span class="sc">+</span></span>
-<span id="cb392-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-2" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
-<span id="cb392-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-3" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">color =</span> corps, <span class="at">fill =</span> corps), <span class="co"># Splits the GLM fit by corps</span></span>
-<span id="cb392-4"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-4" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;glm&quot;</span>,</span>
-<span id="cb392-5"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-5" tabindex="-1"></a>    <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">&quot;poisson&quot;</span>),</span>
-<span id="cb392-6"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-6" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.15</span> <span class="co"># transparent ribbons</span></span>
-<span id="cb392-7"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-7" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb392-8"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb392-9"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-9" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Poisson ANCOVA: Effect of year on kicks for four army corps&quot;</span>)</span>
-<span id="cb392-10"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-10" tabindex="-1"></a></span>
-<span id="cb392-11"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb392-11" tabindex="-1"></a>g2</span></code></pre></div>
-<pre><code>## `geom_smooth()` using formula =
-## &#39;y ~ x&#39;</code></pre>
+<div class="sourceCode" id="cb389"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb389-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-1" tabindex="-1"></a>g2 <span class="ot">&lt;-</span> g1 <span class="sc">+</span></span>
+<span id="cb389-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-2" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(</span>
+<span id="cb389-3"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-3" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">color =</span> corps, <span class="at">fill =</span> corps), <span class="co"># Splits the GLM fit by corps</span></span>
+<span id="cb389-4"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-4" tabindex="-1"></a>    <span class="at">method =</span> <span class="st">&quot;glm&quot;</span>,</span>
+<span id="cb389-5"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-5" tabindex="-1"></a>    <span class="at">method.args =</span> <span class="fu">list</span>(<span class="at">family =</span> <span class="st">&quot;poisson&quot;</span>),</span>
+<span id="cb389-6"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-6" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.15</span> <span class="co"># transparent ribbons</span></span>
+<span id="cb389-7"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-7" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb389-8"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-8" tabindex="-1"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb389-9"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-9" tabindex="-1"></a>  <span class="fu">ggtitle</span>(<span class="st">&quot;Poisson ANCOVA: Effect of year on kicks for four army corps&quot;</span>)</span>
+<span id="cb389-10"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-10" tabindex="-1"></a></span>
+<span id="cb389-11"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb389-11" tabindex="-1"></a>g2</span></code></pre></div>
+<pre><code>## `geom_smooth()` using formula
+## = &#39;y ~ x&#39;</code></pre>
 <p><img src="book_files/figure-html/unnamed-chunk-165-1.png" alt="" width="672" /></p>
 </div>
 </div>
 <div id="logistic-ancova" class="section level2 hasAnchor" number="35.2">
 <h2><span class="header-section-number">35.2</span> Logistic ANCOVA<a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#logistic-ancova" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <p>see <a href="https://davidcschneider.github.io/StatisticalScience/LNotes/Pt5/Ch18_7.pdf">Ch 18.7</a></p>
-<div class="sourceCode" id="cb394"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb394-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb394-1" tabindex="-1"></a>fly.village.data <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/alt-gene.csv&quot;</span>)</span>
-<span id="cb394-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb394-2" tabindex="-1"></a>fly.village.data</span></code></pre></div>
+<div class="sourceCode" id="cb391"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb391-1"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb391-1" tabindex="-1"></a>fly.village.data <span class="ot">=</span> <span class="fu">read.csv</span>(<span class="st">&quot;https://raw.githubusercontent.com/ahurford/biol-4605-data/refs/heads/main/data/alt-gene.csv&quot;</span>)</span>
+<span id="cb391-2"><a href="wed-dec-02---poisson-ancova-and-logistic-ancova.html#cb391-2" tabindex="-1"></a>fly.village.data</span></code></pre></div>
 <pre><code>##    Fpres   N Gtype Elev.m.      Village
 ## 1      9  15  ADA2    1000        Fonni
 ## 2     34 100  ADA1    1000        Fonni
@@ -365,7 +365,7 @@ code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warni
         </div>
       </div>
 <a href="mon-nov-30---logistic-regression.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
-<a href="fri-dec-04---course-review.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+<a href="fri-dec-04---deviance.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
     </div>
   </div>
 <script src="libs/gitbook-2.6.7/js/app.min.js"></script>

@@ -3,7 +3,7 @@ title: "ANOVA with interaction"
 output: html_document
 ---
 
-# Wed Oct 28 - Parameter estimation using maximum likelihood estimation
+# Wed Oct 28 - Parameter estimation using maximum likelihood estimation {#parameter-est}
 
 ## Assignment 4
 Assignment 4 ([link](assignment-4b)) is due on Friday Nov 6 on gradescope. I have also added links to [Assignment 3](assignment-3b) (in case it was difficult to find the generic recipe). Please submit Assignment 3 as soon as possible.

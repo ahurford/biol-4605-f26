@@ -76,7 +76,7 @@ SSTotal
 
 For each of the bullet points, check that the ANOVA table satifies the formula that are given.
 
-### Maximum likelihood
+### Maximum likelihood {#ml}
 
 The maximum likelihood parameter estimates maximize the likelihood of observing our data. Maximum likelihood methods do not need to use normally distributed errors.
 
